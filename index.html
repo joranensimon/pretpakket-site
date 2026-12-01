@@ -103,8 +103,8 @@
       </article>
       <article class="prijs prijs--uitgelicht">
         <h3>Alles-in-één</h3>
-        <p class="prijs__bedrag">€ 120 <small>per jaar</small></p>
-        <ul><li>Alle spelletjes en functies</li><li>Ook elk nieuw spel dat erbij komt</li><li>Verlengt elk jaar vanzelf, voor één vereniging op 2 laptops</li></ul>
+        <p class="prijs__bedrag">€ 60 <small>per maand</small></p>
+        <ul><li>Alle spelletjes en functies</li><li>Ook elk nieuw spel dat erbij komt</li><li>Maandelijks opzegbaar, voor één vereniging op 2 laptops</li></ul>
         <a class="knop knop--roze" href="#bestellen">Bestellen</a>
       </article>
     </div>
@@ -146,7 +146,7 @@
       <details><summary>Hoeveel spelers kunnen meedoen?</summary><p>We testen met 200 gsm's tegelijk. Een nieuwe vraag staat dan binnen een paar honderdsten van een seconde op elke gsm.</p></details>
       <details><summary>Moeten spelers een app installeren?</summary><p>Nee. Ze scannen de QR-code en spelen in de browser van hun gsm.</p></details>
       <details><summary>Wat als de laptop vastloopt?</summary><p>Alles wordt meteen bewaard, met een dagelijkse back-up en een kopie voor elke nieuwe avond. Na een herstart gaat het spel verder waar het was.</p></details>
-      <details><summary>Hoe stop ik mijn abonnement?</summary><p>Mail ons. Per spel stopt het aan het einde van de lopende maand, Alles-in-één aan het einde van het lopende jaar. Daarna werkt Pretpakket verder als gratis demo; jullie groepen, drankkaart en vragen blijven bewaard.</p></details>
+      <details><summary>Hoe stop ik mijn abonnement?</summary><p>Mail ons. Je abonnement stopt aan het einde van de lopende maand. Daarna werkt Pretpakket verder als gratis demo; jullie groepen, drankkaart en vragen blijven bewaard.</p></details>
       <details><summary>Op hoeveel laptops mag het?</summary><p>Eén licentie is voor één vereniging en werkt op maximaal twee laptops.</p></details>
       <details><summary>Krijgen we nieuwe spelletjes?</summary><p>Met Alles-in-één krijg je elk nieuw spel meteen, zolang je abonnement loopt. Met een abonnement per spel neem je een nieuw spel erbij wanneer je wil.</p></details>
     </div>
@@ -167,7 +167,7 @@
     ['muziekwensen', 'Muziekwensen'], ['poll', 'Live poll'], ['programma', 'Programma'], ['stockteller', 'Stockteller']
   ];
   const PER_SPEL = 4.99;
-  const ALLES = 120;
+  const ALLES = 60;
   const euro = (n) => n.toLocaleString('nl-BE', { style: 'currency', currency: 'EUR' });
   const vak = document.getElementById('reken-spellen');
   const uitkomst = document.getElementById('reken-uitkomst');
@@ -184,8 +184,8 @@
     const gekozen = [...vak.querySelectorAll('input:checked')].map((v) => v.value);
     const betalend = gekozen.filter((id) => !SPELLEN.find((s) => s[0] === id)[2]).length;
     const prijs = betalend * PER_SPEL;
-    if (gekozen.length === SPELLEN.length || prijs * 12 >= ALLES) {
-      uitkomst.textContent = `${betalend} ${betalend === 1 ? 'spel' : 'spelletjes'} kost ${euro(prijs)} per maand (${euro(prijs * 12)} per jaar). Neem dan Alles-in-één: ${euro(ALLES)} per jaar voor alle spelletjes, ook de nieuwe.`;
+    if (gekozen.length === SPELLEN.length || prijs >= ALLES) {
+      uitkomst.textContent = `${betalend} ${betalend === 1 ? 'spel' : 'spelletjes'} kost ${euro(prijs)} per maand. Neem dan Alles-in-één: ${euro(ALLES)} per maand voor alle spelletjes, ook de nieuwe.`;
     } else if (!betalend) {
       uitkomst.textContent = 'De demo is gratis. Voor de volledige versie van deze drie (zonder grens op groepen en dranken) kies je één spel extra of Alles-in-één.';
     } else {
