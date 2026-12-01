@@ -131,12 +131,21 @@
 
   <section class="band" id="bestellen">
     <h2>Bestellen</h2>
-    <ol class="stappen stappen--licht">
-      <li><b>Installeer de demo</b> op de laptop die jullie gebruiken en maak er een account.</li>
-      <li><b>Klik in het dashboard op <i>Bestelling opstellen</i>.</b> Er opent een mail met jullie organisatie en de toestelcode van de laptop.</li>
-      <li><b>Je krijgt een factuur en een activatielink.</b> Eén klik op de laptop en de gekochte spelletjes staan open.</li>
-    </ol>
-    <p>Liever eerst een vraag stellen? Mail naar <a href="mailto:pretpakket@joranensimon.be">pretpakket@joranensimon.be</a>.</p>
+    <p class="band__uitleg">Installeer eerst de demo en maak er je account. Klik daarna in Pretpakket onder <b>Account &amp; licentie</b> op <b>Abonnement nemen</b>: dan staan je e-mail en toestelcode hieronder al ingevuld.</p>
+    <form class="bestel" id="bestel" novalidate>
+      <fieldset class="bestel__plan">
+        <legend>Abonnement</legend>
+        <label><input type="radio" name="plan" value="alles" checked> Alles-in-één, € 60 per maand</label>
+        <label><input type="radio" name="plan" value="spel"> Per spel, de spelletjes die je hierboven in de rekenhulp aanvinkt</label>
+      </fieldset>
+      <label>E-mailadres van je Pretpakket-account <input type="email" name="email" id="bestel-email" autocomplete="email" required></label>
+      <label>Toestelcode <small>(in Pretpakket onder Account &amp; licentie)</small> <input type="text" name="toestel" id="bestel-toestel" placeholder="ABCD-1234-EFGH" autocomplete="off" required></label>
+      <label>Naam van je vereniging <input type="text" name="organisatie" id="bestel-organisatie" autocomplete="organization"></label>
+      <p class="bestel__fout" id="bestel-fout" role="alert"></p>
+      <button class="knop knop--roze" type="submit">Verder naar betalen</button>
+      <p class="klein">Je betaalt veilig via Stripe met Bancontact, kaart of domiciliëring. Daarna haalt Pretpakket zelf de licentie op. Stoppen kan elke maand.</p>
+    </form>
+    <p>Vragen? Mail naar <a href="mailto:pretpakket@joranensimon.be">pretpakket@joranensimon.be</a>.</p>
   </section>
 
   <section class="band band--blauw" id="vragen">
@@ -194,6 +203,28 @@
   }
   vak.addEventListener('change', reken);
   reken();
+
+  const VERDELER = 'https://pretpakket-licenties.joranensimon.workers.dev';
+  const bestel = document.getElementById('bestel');
+  const fout = document.getElementById('bestel-fout');
+  const vanuitApp = new URLSearchParams(location.search);
+  for (const veld of ['email', 'toestel', 'organisatie']) {
+    if (vanuitApp.get(veld)) document.getElementById(`bestel-${veld}`).value = vanuitApp.get(veld);
+  }
+  bestel.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const plan = bestel.plan.value;
+    const email = bestel.email.value.trim();
+    const toestel = bestel.toestel.value.trim().toUpperCase();
+    const spelletjes = [...vak.querySelectorAll('input:checked')].map((v) => v.value);
+    const betalend = spelletjes.filter((id) => !SPELLEN.find((s) => s[0] === id)[2]);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fout.textContent = 'Vul het e-mailadres van je Pretpakket-account in.'; return; }
+    if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(toestel)) { fout.textContent = 'Vul de toestelcode in, zoals ABCD-1234-EFGH.'; return; }
+    if (plan === 'spel' && !betalend.length) { fout.textContent = 'Vink in de rekenhulp minstens één spel aan buiten de gratis demo.'; return; }
+    fout.textContent = '';
+    const parameters = new URLSearchParams({ plan, email, toestel, organisatie: bestel.organisatie.value.trim(), spelletjes: spelletjes.join(',') });
+    location.href = `${VERDELER}/bestel?${parameters}`;
+  });
 }
 </script>
 </body>
