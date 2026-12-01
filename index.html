@@ -20,7 +20,7 @@
     <a href="#spelletjes">Spelletjes</a>
     <a href="#prijzen">Prijzen</a>
     <a href="#vragen">Vragen</a>
-    <a class="kop__knop" href="#demo">Gratis demo</a>
+    <a class="kop__knop" href="#demo" data-download="auto">Gratis demo</a>
   </nav>
 </header>
 
@@ -31,7 +31,7 @@
       <h1>Jullie feestavond op het grote scherm</h1>
       <p class="held__uitleg">Quiz, beurscafé, tapteller, bingo, toernooi en nog tien andere spelletjes. Iedereen doet mee met zijn eigen gsm. Eén laptop aan de beamer is genoeg: geen internet nodig tijdens de avond.</p>
       <div class="held__knoppen">
-        <a class="knop knop--roze" href="#demo">Download de gratis demo</a>
+        <a class="knop knop--roze" href="#demo" data-download="auto">Download de gratis demo</a>
         <a class="knop knop--wit" href="#spelletjes">Bekijk de spelletjes</a>
       </div>
     </div>
@@ -93,7 +93,7 @@
         <h3>Demo</h3>
         <p class="prijs__bedrag">gratis</p>
         <ul><li>Tapteller, quiz en beurscafé</li><li>Maximaal 2 groepen en 2 dranken</li><li>Ideaal om te proberen</li></ul>
-        <a class="knop knop--wit" href="#demo">Download</a>
+        <a class="knop knop--wit" href="#demo" data-download="auto">Download</a>
       </article>
       <article class="prijs">
         <h3>Per spel</h3>
@@ -121,9 +121,10 @@
         <h2>Probeer het gratis</h2>
         <p>Download Pretpakket voor Mac of Windows. Bij de eerste start maak je een account op de laptop zelf en klik je op <b>Voorbeeldavond laden</b>: groepen, drankkaart en quizvragen staan klaar.</p>
         <div class="held__knoppen">
-          <a class="knop knop--zwart" id="download" href="https://github.com/joranensimon/pretpakket-updates/releases/latest">Download de demo</a>
+          <a class="knop knop--zwart" data-download="mac-arm64" href="https://github.com/joranensimon/pretpakket-updates/releases/latest/download/Pretpakket-mac-arm64.dmg">Mac (Apple-chip)</a>
+          <a class="knop knop--zwart" data-download="windows" href="https://github.com/joranensimon/pretpakket-updates/releases/latest/download/Pretpakket-windows.exe">Windows</a>
         </div>
-        <p class="klein">Werkt op macOS 11 of nieuwer (Apple Silicon en Intel) en Windows 10 of 11.</p>
+        <p class="klein">Mac met een Intel-chip? <a data-download="mac-x64" href="https://github.com/joranensimon/pretpakket-updates/releases/latest/download/Pretpakket-mac-x64.dmg">Download de Intel-versie</a>. Werkt op macOS 11 of nieuwer en Windows 10 of 11.</p>
       </div>
       <figure class="gsm"><img src="beelden/quiz-gsm.jpg" alt="Quizvraag op de gsm van een speler" loading="lazy" width="390" height="800"></figure>
     </div>
@@ -203,6 +204,16 @@
   }
   vak.addEventListener('change', reken);
   reken();
+
+  const DOWNLOAD = 'https://github.com/joranensimon/pretpakket-updates/releases/latest/download/';
+  const systeem = /Windows/i.test(navigator.userAgent) ? 'windows' : /Macintosh|Mac OS X/i.test(navigator.userAgent) ? 'mac-arm64' : null;
+  const bestanden = { windows: 'Pretpakket-windows.exe', 'mac-arm64': 'Pretpakket-mac-arm64.dmg' };
+  if (systeem) {
+    for (const knop of document.querySelectorAll('[data-download="auto"]')) {
+      knop.href = DOWNLOAD + bestanden[systeem];
+      knop.addEventListener('click', () => setTimeout(() => document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }), 300));
+    }
+  }
 
   const VERDELER = 'https://pretpakket-licenties.joranensimon.workers.dev';
   const bestel = document.getElementById('bestel');
